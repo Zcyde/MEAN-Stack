@@ -1,0 +1,38 @@
+<div class="container">
+  <h1>Books Application</h1>
+
+  <!-- Form Section -->
+  <div class="form">
+    <input id="newBook" placeholder="Title">
+    <input id="newDesc" placeholder="Description">
+    <input id="newAuthor" placeholder="Author">
+    <input id="newYear" placeholder="Published Year" type="number">
+    <input id="newPrice" placeholder="Book Price" type="number">
+    <button (click)="saveBook()">Add / Update Book</button>
+  </div>
+
+  <hr>
+
+  <!-- Books List -->
+  <div class="book-list">
+    @for (book of books; track book.id) {
+      <div class="book-card">
+        <div class="book-info">
+          <b>{{ book.title }}</b>
+          <span>| {{ book.desc }}</span>
+          <span>| {{ book.author }}</span>
+          <span>| {{ book.year }}</span>
+          <span>| ₱{{ book.price }}</span>
+        </div>
+        <div class="book-actions">
+          <button (click)="editBook(book)">Edit</button>
+          <button (click)="deleteBook(book.id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p class="no-books">No books available</p>
+    }
+  </div>
+</div>
+
+<router-outlet />
